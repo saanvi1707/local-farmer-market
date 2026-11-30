@@ -158,8 +158,6 @@ button:hover {
     opacity: 0.85;
 }
 
-/* CART */
-
 #cart {
     background: #eaf3e7;
 }
@@ -212,8 +210,6 @@ button:hover {
     width: 100%;
     font-size: 16px;
 }
-
-/* CHECKOUT */
 
 #checkout {
     display: none;
@@ -345,7 +341,7 @@ footer {
 
     <div class="product-container" id="productList">
 
-        <!-- Each product has a name, price and category -->
+        <!-- VEGETABLES -->
 
         <div class="product" data-category="vegetable">
             <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=400" alt="Tomato">
@@ -428,6 +424,8 @@ footer {
             <button class="buy-btn" onclick="buyNow('Spinach',20)">Buy Now</button>
         </div>
 
+        <!-- FRUITS -->
+
         <div class="product" data-category="fruit">
             <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400" alt="Apple">
             <h3>Apple</h3>
@@ -482,6 +480,8 @@ footer {
             <button class="buy-btn" onclick="buyNow('Pomegranate',100)">Buy Now</button>
         </div>
 
+        <!-- GRAINS -->
+
         <div class="product" data-category="grain">
             <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400" alt="Rice">
             <h3>Rice</h3>
@@ -518,6 +518,8 @@ footer {
             <button class="buy-btn" onclick="buyNow('Ragi',45)">Buy Now</button>
         </div>
 
+        <!-- PULSES -->
+
         <div class="product" data-category="pulse">
             <img src="https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=400" alt="Toor Dal">
             <h3>Toor Dal</h3>
@@ -545,6 +547,8 @@ footer {
             <button class="buy-btn" onclick="buyNow('Chickpeas',90)">Buy Now</button>
         </div>
 
+        <!-- SPICES -->
+
         <div class="product" data-category="spice">
             <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400" alt="Turmeric">
             <h3>Turmeric</h3>
@@ -563,6 +567,8 @@ footer {
             <button class="buy-btn" onclick="buyNow('Dry Chilli',100)">Buy Now</button>
         </div>
 
+        <!-- DAIRY -->
+
         <div class="product" data-category="dairy">
             <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400" alt="Milk">
             <h3>Milk</h3>
@@ -580,6 +586,8 @@ footer {
             <button class="add-btn" onclick="addToCart('Butter',60)">Add to Cart</button>
             <button class="buy-btn" onclick="buyNow('Butter',60)">Buy Now</button>
         </div>
+
+        <!-- OTHER PRODUCTS -->
 
         <div class="product" data-category="other">
             <img src="https://images.unsplash.com/photo-1471943311424-646960669fbc?w=400" alt="Coconut">
@@ -631,12 +639,13 @@ footer {
     </div>
 </section>
 
-<!-- CHECKOUT FORM -->
+<!-- CHECKOUT -->
 
 <div id="checkout">
     <h2 class="section-title">Customer Details</h2>
 
     <form id="orderForm">
+
         <label>Full Name</label>
         <input type="text" id="customerName" required placeholder="Enter your name">
 
@@ -653,12 +662,13 @@ footer {
         <select id="payment" required>
             <option value="">Select Payment Method</option>
             <option>Cash on Delivery</option>
-            <option>UPI (Demo Only)</option>
+            <option>UPI</option>
         </select>
 
         <button class="checkout-btn" type="submit">
-            Place Sample Order
+            Place Order
         </button>
+
     </form>
 </div>
 
@@ -669,7 +679,7 @@ footer {
     <p style="text-align:center;max-width:800px;margin:auto;line-height:1.8">
         Local Farmer Market Information System connects farmers
         directly with customers. It provides fresh products,
-        market prices and online sample shopping facilities.
+        market prices and online shopping facilities.
         Our aim is to support local farmers and reduce middlemen.
     </p>
 </section>
@@ -678,29 +688,39 @@ footer {
 
 <section id="farmers">
     <h2 class="section-title">Our Farmers</h2>
+
     <div class="info-container">
+
         <div class="info-card">
             <h3>👨‍🌾 Vegetable Farmers</h3>
             <p>Providing fresh vegetables.</p>
         </div>
+
         <div class="info-card">
             <h3>👩‍🌾 Fruit Farmers</h3>
             <p>Growing fresh seasonal fruits.</p>
         </div>
+
         <div class="info-card">
             <h3>🌾 Grain Farmers</h3>
             <p>Supplying quality grains.</p>
         </div>
+
     </div>
 </section>
 
-<!-- PRICES -->
+<!-- MARKET PRICES -->
 
 <section id="prices">
     <h2 class="section-title">Market Price Information</h2>
+
     <div style="overflow-x:auto">
         <table>
-            <tr><th>Product</th><th>Category</th><th>Price</th></tr>
+            <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+            </tr>
             <tr><td>Tomato</td><td>Vegetable</td><td>₹30/kg</td></tr>
             <tr><td>Potato</td><td>Vegetable</td><td>₹25/kg</td></tr>
             <tr><td>Apple</td><td>Fruit</td><td>₹120/kg</td></tr>
@@ -709,7 +729,10 @@ footer {
             <tr><td>Milk</td><td>Dairy</td><td>₹40/litre</td></tr>
         </table>
     </div>
-    <p class="note">Note: Prices are sample prices and may vary.</p>
+
+    <p style="text-align:center;margin-top:15px">
+        Note: Prices shown are sample prices and may vary.
+    </p>
 </section>
 
 <footer>
@@ -721,15 +744,18 @@ footer {
 <script>
 
 // CART DATA
+
 let cart = JSON.parse(localStorage.getItem("farmerCart")) || [];
 
 // SAVE CART
+
 function saveCart() {
     localStorage.setItem("farmerCart", JSON.stringify(cart));
     displayCart();
 }
 
 // ADD TO CART
+
 function addToCart(name, price) {
 
     let existing = cart.find(item => item.name === name);
@@ -749,6 +775,7 @@ function addToCart(name, price) {
 }
 
 // BUY NOW
+
 function buyNow(name, price) {
 
     let existing = cart.find(item => item.name === name);
@@ -771,6 +798,7 @@ function buyNow(name, price) {
 }
 
 // DISPLAY CART
+
 function displayCart() {
 
     let cartItems = document.getElementById("cartItems");
@@ -780,7 +808,8 @@ function displayCart() {
     cartItems.innerHTML = "";
 
     if (cart.length === 0) {
-        cartItems.innerHTML = "<p>Your cart is empty. Add some products!</p>";
+        cartItems.innerHTML =
+            "<p>Your cart is empty. Add some products!</p>";
     }
 
     cart.forEach((item, index) => {
@@ -817,6 +846,7 @@ function displayCart() {
 }
 
 // CHANGE QUANTITY
+
 function changeQuantity(index, amount) {
 
     cart[index].quantity += amount;
@@ -829,12 +859,14 @@ function changeQuantity(index, amount) {
 }
 
 // REMOVE ITEM
+
 function removeItem(index) {
     cart.splice(index, 1);
     saveCart();
 }
 
-// CHECKOUT
+// OPEN CHECKOUT
+
 function openCheckout() {
 
     if (cart.length === 0) {
@@ -850,6 +882,7 @@ function openCheckout() {
 }
 
 // PLACE ORDER
+
 document.getElementById("orderForm").addEventListener("submit", function(e) {
 
     e.preventDefault();
@@ -866,32 +899,35 @@ document.getElementById("orderForm").addEventListener("submit", function(e) {
     );
 
     let customer = document.getElementById("customerName").value;
-
     let payment = document.getElementById("payment").value;
 
     alert(
-        "🎉 SAMPLE ORDER CONFIRMED!\n\n" +
+        "🎉 ORDER CONFIRMED!\n\n" +
         "Order ID: " + orderId +
         "\nCustomer: " + customer +
         "\nTotal Amount: ₹" + total +
-        "\nPayment: " + payment +
+        "\nPayment Method: " + payment +
         "\n\nThank you for shopping with Local Farmer Market!"
     );
 
     cart = [];
+
     localStorage.removeItem("farmerCart");
 
     displayCart();
 
     document.getElementById("orderForm").reset();
+
     document.getElementById("checkout").style.display = "none";
 
     document.getElementById("cart").scrollIntoView({
         behavior: "smooth"
     });
+
 });
 
-// SEARCH
+// SEARCH PRODUCTS
+
 function searchProducts() {
 
     let search = document.getElementById("searchInput")
@@ -918,6 +954,7 @@ function searchProducts() {
 }
 
 // CATEGORY FILTER
+
 function filterProducts(category) {
 
     document.getElementById("searchInput").value = "";
@@ -932,6 +969,7 @@ function filterProducts(category) {
 
             product.style.display = "block";
             count++;
+
         } else {
             product.style.display = "none";
         }
@@ -942,6 +980,7 @@ function filterProducts(category) {
 }
 
 // INITIAL DISPLAY
+
 displayCart();
 
 </script>
