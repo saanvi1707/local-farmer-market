@@ -1,710 +1,620 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Local Farmer Market</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-
-        /* CART DESIGN */
-
-        .add-cart-btn, .cart-action, .checkout-btn {
-            background: #246b35;
-            color: white;
-            border: 0;
-            padding: 10px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-
-        .add-cart-btn:hover,
-        .cart-action:hover,
-        .checkout-btn:hover {
-            background: #e6a23c;
-            color: #17210f;
-        }
-
-        #shopping-cart {
-            padding: 35px 6%;
-            background: #eef6eb;
-        }
-
-        #shopping-cart .cart-panel {
-            max-width: 950px;
-            margin: 20px auto;
-            padding: 22px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 2px 12px #00000012;
-        }
-
-        .cart-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 0;
-            border-bottom: 1px solid #e5e5e5;
-            flex-wrap: wrap;
-        }
-
-        .cart-row p {
-            margin: 5px 0;
-        }
-
-        .cart-quantity {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .cart-quantity button,
-        .remove-btn {
-            border: 0;
-            border-radius: 5px;
-            padding: 7px 11px;
-            cursor: pointer;
-        }
-
-        .cart-quantity button {
-            background: #e5efdf;
-        }
-
-        .remove-btn {
-            background: #f8dddd;
-            color: #8b1717;
-        }
-
-        #cartTotal {
-            text-align: right;
-            margin: 20px 0;
-            color: #246b35;
-        }
-
-        .checkout-form {
-            display: grid;
-            gap: 12px;
-            max-width: 600px;
-            margin-top: 20px;
-        }
-
-        .checkout-form input,
-        .checkout-form textarea {
-            width: 100%;
-            padding: 11px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box;
-            font: inherit;
-        }
-
-        .empty-cart {
-            text-align: center;
-            padding: 20px;
-            color: #666;
-        }
-
-        /* CHATBOT DESIGN */
-
-        #chat-toggle {
-            position: fixed;
-            right: 22px;
-            bottom: 22px;
-            width: 62px;
-            height: 62px;
-            border-radius: 50%;
-            background: #246b35;
-            color: white;
-            border: none;
-            font-size: 27px;
-            cursor: pointer;
-            z-index: 99999;
-            box-shadow: 0 3px 12px #777;
-        }
-
-        #chat-toggle:hover {
-            background: #e6a23c;
-        }
-
-        #chat-box {
-            display: none;
-            flex-direction: column;
-            position: fixed;
-            right: 22px;
-            bottom: 95px;
-            width: 350px;
-            max-width: calc(100vw - 30px);
-            height: 490px;
-            max-height: calc(100vh - 120px);
-            background: white;
-            border-radius: 14px;
-            box-shadow: 0 4px 20px #777;
-            overflow: hidden;
-            z-index: 99999;
-            font-family: Arial, sans-serif;
-        }
-
-        .chat-header {
-            background: #246b35;
-            color: white;
-            padding: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .chat-header small {
-            display: block;
-            margin-top: 5px;
-        }
-
-        #chat-close {
-            border: none;
-            background: transparent;
-            color: white;
-            font-size: 23px;
-            cursor: pointer;
-        }
-
-        #chat-messages {
-            flex: 1;
-            padding: 12px;
-            overflow-y: auto;
-            background: #f5f8f3;
-        }
-
-        .bot-message {
-            background: #e3f2df;
-            color: #222;
-            padding: 11px;
-            border-radius: 12px;
-            margin: 9px 0;
-            max-width: 88%;
-            font-size: 14px;
-            line-height: 1.5;
-            white-space: pre-line;
-            overflow-wrap: anywhere;
-        }
-
-        .user-message {
-            background: #246b35;
-            color: white;
-            padding: 11px;
-            border-radius: 12px;
-            margin: 9px 0 9px auto;
-            max-width: 88%;
-            font-size: 14px;
-            line-height: 1.5;
-            overflow-wrap: anywhere;
-        }
-
-        .quick-questions {
-            display: flex;
-            gap: 5px;
-            padding: 7px;
-            background: #f5f8f3;
-            flex-wrap: wrap;
-        }
-
-        .quick-questions button {
-            border: 1px solid #246b35;
-            color: #246b35;
-            background: white;
-            padding: 6px 9px;
-            border-radius: 15px;
-            cursor: pointer;
-            font-size: 11px;
-        }
-
-        .quick-questions button:hover {
-            background: #246b35;
-            color: white;
-        }
-
-        .chat-input-area {
-            display: flex;
-            padding: 10px;
-            gap: 7px;
-            border-top: 1px solid #ddd;
-        }
-
-        #chat-input {
-            flex: 1;
-            min-width: 0;
-            padding: 11px;
-            border: 1px solid #ccc;
-            border-radius: 20px;
-            outline: none;
-        }
-
-        #chat-send {
-            width: 42px;
-            height: 42px;
-            border: none;
-            border-radius: 50%;
-            background: #246b35;
-            color: white;
-            font-size: 20px;
-            cursor: pointer;
-        }
-
-        #chat-send:hover {
-            background: #e6a23c;
-        }
-
-        @media(max-width: 600px) {
-
-            .cart-row {
-                align-items: flex-start;
-            }
-
-            #cartTotal {
-                text-align: left;
-            }
-
-            #chat-box {
-                right: 15px;
-                bottom: 85px;
-                width: calc(100vw - 30px);
-            }
-
-            #chat-toggle {
-                right: 18px;
-                bottom: 18px;
-            }
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-<!-- HEADER -->
-
-<header>
-    <h1>🌱 Local Farmer Market</h1>
-    <p>Fresh Products Directly From Farmers</p>
-</header>
-
-<!-- NAVIGATION -->
-
-<nav>
-    <a href="#home">Home</a>
-    <a href="#products">Products</a>
-    <a href="#shopping-cart">🛒 Cart (<span id="cartCount">0</span>)</a>
-    <a href="#about">About</a>
-    <a href="#farmers">Farmers</a>
-    <a href="#prices">Market Prices</a>
-    <a href="#contact">Contact</a>
-</nav>
-
-<!-- HOME -->
-
-<section class="hero" id="home">
-
-    <div class="hero-content">
-
-        <h2>Welcome to Local Farmer Market</h2>
-
-        <p>Fresh Fruits, Vegetables, Grains and More!</p>
-
-        <p>Support Local Farmers and Buy Fresh Products.</p>
-
-        <a href="#products" class="hero-btn">
-            Explore Products
-        </a>
-
-    </div>
-
-</section>
-
-<!-- PRODUCTS -->
-
-<section id="products">
-
-    <h2 class="section-title">Our Available Products</h2>
-
-    <p class="section-description">
-        Find fresh products available in your local market.
-    </p>
-
-    <!-- SEARCH -->
-
-    <div class="search-box">
-
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="Search for products..."
-            onkeyup="searchProducts()">
-
-    </div>
-
-    <!-- CATEGORY FILTERS -->
-
-    <div class="categories">
-
-        <button onclick="filterProducts('all')">All Products</button>
-        <button onclick="filterProducts('vegetable')">Vegetables</button>
-        <button onclick="filterProducts('fruit')">Fruits</button>
-        <button onclick="filterProducts('grain')">Grains</button>
-        <button onclick="filterProducts('pulse')">Pulses</button>
-        <button onclick="filterProducts('spice')">Spices</button>
-        <button onclick="filterProducts('dairy')">Dairy</button>
-        <button onclick="filterProducts('other')">Other Products</button>
-
-    </div>
-
-    <div class="product-container" id="productList">
-
-        <!-- VEGETABLES -->
-
-        <div class="product" data-category="vegetable">
-            <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=400" alt="Tomato">
-            <h3>Tomato</h3>
-            <p>Fresh farm tomatoes</p>
-            <p class="price">₹30 / kg</p>
-        </div>
-
-        <div class="product" data-category="vegetable">
-            <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400" alt="Potato">
-            <h3>Potato</h3>
-            <p>Fresh potatoes</p>
-            <p class="price">₹25 / kg</p>
-        </div>
-
-        <div class="product" data-category="vegetable">
-            <img src="https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=400" alt="Onion">
-            <h3>Onion</h3>
-            <p>Fresh red onions</p>
-            <p class="price">₹35 / kg</p>
-        </div>
-
-        <div class="product" data-category="vegetable">
-            <img src="https://images.unsplash.com/photo-1445282768818-728615cc910a?w=400" alt="Carrot">
-            <h3>Carrot</h3>
-            <p>Fresh carrots</p>
-            <p class="price">₹40 / kg</p>
-        </div>
-
-        <div class="product" data-category="vegetable">
-            <img src="https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?w=400" alt="Fresh Cabbage">
-            <h3>Cabbage</h3>
-            <p>Green cabbage</p>
-            <p class="price">₹30 / kg</p>
-        </div>
-
-        <div class="product" data-category="vegetable">
-            <img src="https://images.unsplash.com/photo-1567375698348-5d9d5ae99de0?w=400" alt="Cauliflower">
-            <h3>Cauliflower</h3>
-            <p>Fresh cauliflower</p>
-            <p class="price">₹35 / piece</p>
-        </div>
-
-        <div class="product" data-category="vegetable">
-            <img src="https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400" alt="Capsicum">
-            <h3>Capsicum</h3>
-            <p>Green capsicum</p>
-            <p class="price">₹50 / kg</p>
-        </div>
-
-        <div class="product" data-category="vegetable">
-            <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400" alt="Fresh Brinjal">
-            <h3>Brinjal</h3>
-            <p>Fresh brinjal</p>
-            <p class="price">₹35 / kg</p>
-        </div>
-
-        <div class="product" data-category="vegetable">
-            <img src="https://images.unsplash.com/photo-1445282768818-728615cc910a?w=400" alt="Fresh Radish">
-            <h3>Radish</h3>
-            <p>Fresh radish</p>
-            <p class="price">₹30 / kg</p>
-        </div>
-
-        <div class="product" data-category="vegetable">
-            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400" alt="Spinach">
-            <h3>Spinach</h3>
-            <p>Fresh leafy greens</p>
-            <p class="price">₹20 / bunch</p>
-        </div>
-
-        <!-- FRUITS -->
-
-        <div class="product" data-category="fruit">
-            <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400" alt="Apple">
-            <h3>Apple</h3>
-            <p>Fresh apples</p>
-            <p class="price">₹120 / kg</p>
-        </div>
-
-        <div class="product" data-category="fruit">
-            <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400" alt="Banana">
-            <h3>Banana</h3>
-            <p>Fresh bananas</p>
-            <p class="price">₹50 / dozen</p>
-        </div>
-
-        <div class="product" data-category="fruit">
-            <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=400" alt="Mango">
-            <h3>Mango</h3>
-            <p>Sweet mangoes</p>
-            <p class="price">₹80 / kg</p>
-        </div>
-
-        <div class="product" data-category="fruit">
-            <img src="https://images.unsplash.com/photo-1547514701-42782101795e?w=400" alt="Orange">
-            <h3>Orange</h3>
-            <p>Juicy oranges</p>
-            <p class="price">₹60 / kg</p>
-        </div>
-
-        <div class="product" data-category="fruit">
-            <img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=400" alt="Grapes">
-            <h3>Grapes</h3>
-            <p>Fresh grapes</p>
-            <p class="price">₹90 / kg</p>
-        </div>
-
-        <div class="product" data-category="fruit">
-            <img src="https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?w=400" alt="Pomegranate">
-            <h3>Pomegranate</h3>
-            <p>Fresh pomegranates</p>
-            <p class="price">₹100 / kg</p>
-        </div>
-
-        <!-- GRAINS -->
-
-        <div class="product" data-category="grain">
-            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400" alt="Rice">
-            <h3>Rice</h3>
-            <p>Local rice</p>
-            <p class="price">₹55 / kg</p>
-        </div>
-
-        <div class="product" data-category="grain">
-            <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400" alt="Wheat">
-            <h3>Wheat</h3>
-            <p>Quality wheat</p>
-            <p class="price">₹35 / kg</p>
-        </div>
-
-        <div class="product" data-category="grain">
-            <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400" alt="Fresh Maize">
-            <h3>Maize</h3>
-            <p>Fresh maize</p>
-            <p class="price">₹30 / kg</p>
-        </div>
-
-        <div class="product" data-category="grain">
-            <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400" alt="Finger Millet">
-            <h3>Ragi</h3>
-            <p>Healthy finger millet</p>
-            <p class="price">₹45 / kg</p>
-        </div>
-
-        <!-- PULSES -->
-
-        <div class="product" data-category="pulse">
-            <img src="https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=400" alt="Toor Dal">
-            <h3>Toor Dal</h3>
-            <p>Quality pigeon peas</p>
-            <p class="price">₹120 / kg</p>
-        </div>
-
-        <div class="product" data-category="pulse">
-            <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400" alt="Green Gram">
-            <h3>Green Gram</h3>
-            <p>Fresh moong dal</p>
-            <p class="price">₹100 / kg</p>
-        </div>
-
-        <div class="product" data-category="pulse">
-            <img src="https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=400" alt="Chickpeas">
-            <h3>Chickpeas</h3>
-            <p>Fresh chana</p>
-            <p class="price">₹90 / kg</p>
-        </div>
-
-        <!-- SPICES -->
-
-        <div class="product" data-category="spice">
-            <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400" alt="Turmeric">
-            <h3>Turmeric</h3>
-            <p>Natural turmeric</p>
-            <p class="price">₹80 / kg</p>
-        </div>
-
-        <div class="product" data-category="spice">
-            <img src="https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=400" alt="Chilli">
-            <h3>Dry Chilli</h3>
-            <p>Fresh farm chillies</p>
-            <p class="price">₹100 / kg</p>
-        </div>
-
-        <!-- DAIRY -->
-
-        <div class="product" data-category="dairy">
-            <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400" alt="Milk">
-            <h3>Milk</h3>
-            <p>Fresh cow milk</p>
-            <p class="price">₹40 / litre</p>
-        </div>
-
-        <div class="product" data-category="dairy">
-            <img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=400" alt="Butter">
-            <h3>Butter</h3>
-            <p>Fresh dairy butter</p>
-            <p class="price">₹60 / pack</p>
-        </div>
-
-        <!-- OTHER PRODUCTS -->
-
-        <div class="product" data-category="other">
-            <img src="https://images.unsplash.com/photo-1471943311424-646960669fbc?w=400" alt="Coconut">
-            <h3>Coconut</h3>
-            <p>Fresh coconut</p>
-            <p class="price">₹30 / piece</p>
-        </div>
-
-        <div class="product" data-category="other">
-            <img src="https://images.unsplash.com/photo-1493962853295-0fd70327578a?w=400" alt="Honey">
-            <h3>Honey</h3>
-            <p>Natural farm honey</p>
-            <p class="price">₹200 / bottle</p>
-        </div>
-
-        <div class="product" data-category="other">
-            <img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=400" alt="Groundnut">
-            <h3>Groundnut</h3>
-            <p>Fresh groundnuts</p>
-            <p class="price">₹90 / kg</p>
-        </div>
-
-    </div>
-
-    <p id="noResults">
-        No products found. Try another search.
-    </p>
-
-</section>
-
-<!-- ABOUT -->
-
-<section id="about" class="about">
-
-    <h2 class="section-title">About Our Market</h2>
-
-    <p>
-        Local Farmer Market Information System is a platform
-        that connects local farmers directly with customers.
-        It provides information about agricultural products,
-        market prices and locally available items.
-        Our aim is to support farmers, reduce middlemen
-        and provide fresh products to customers.
-    </p>
-
-</section>
-
-<!-- FARMERS -->
-
-<section id="farmers">
-
-    <h2 class="section-title">Our Farmers</h2>
-
-    <div class="info-container">
-
-        <div class="info-card">
-            <h3>👨‍🌾 Vegetable Farmers</h3>
-            <p>Providing fresh vegetables from local farms.</p>
-        </div>
-
-        <div class="info-card">
-            <h3>👩‍🌾 Fruit Farmers</h3>
-            <p>Growing seasonal and fresh fruits.</p>
-        </div>
-
-        <div class="info-card">
-            <h3>🌾 Grain Farmers</h3>
-            <p>Supplying rice, wheat, ragi and other grains.</p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- MARKET PRICES -->
-
-<section id="prices">
-
-    <h2 class="section-title">Market Price Information</h2>
-
-    <div class="table-container">
-
-        <table>
-
-            <tr>
-                <th>Product</th>
-                <th>Category</th>
-                <th>Price</th>
-            </tr>
-
-            <tr><td>Tomato</td><td>Vegetable</td><td>₹30/kg</td></tr>
-            <tr><td>Potato</td><td>Vegetable</td><td>₹25/kg</td></tr>
-            <tr><td>Onion</td><td>Vegetable</td><td>₹35/kg</td></tr>
-            <tr><td>Apple</td><td>Fruit</td><td>₹120/kg</td></tr>
-            <tr><td>Banana</td><td>Fruit</td><td>₹50/dozen</td></tr>
-            <tr><td>Rice</td><td>Grain</td><td>₹55/kg</td></tr>
-            <tr><td>Ragi</td><td>Grain</td><td>₹45/kg</td></tr>
-            <tr><td>Toor Dal</td><td>Pulse</td><td>₹120/kg</td></tr>
-            <tr><td>Milk</td><td>Dairy</td><td>₹40/litre</td></tr>
-
-        </table>
-
-    </div>
-
-    <p class="note">
-        Note: Prices shown are sample prices. Actual local market
-        prices may vary according to location, season and availability.
-    </p>
-
-</section>
-
-<!-- CONTACT -->
-
-<section id="contact" class="contact">
-
-    <h2 class="section-title">Contact Us</h2>
-
-    <p>📍 Location: Karnataka, India</p>
-    <p>📞 Phone: Add your contact number</p>
-    <p>✉️ Email: Add your email address</p>
-
-</section>
-
-<!-- SHOPPING CART -->
-
-<section id="shopping-cart">
-
-    <h2 class="section-title">🛒 Your Shopping Cart</h2>
-
-    <div class="cart-panel">
-
-        <div id="cartItems">
-
-            <p class="empty-cart">
-                Your cart is empty. Add some products to get started!
-            </p>
-
-        </div>
-
-        <h3 id="cartTotal">Total: ₹0.00</h3>
-
-        <button type="button" class="cart-action" id="clearCartBtn">
+ <!DOCTYPE html>  <html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Local Farmer Market</title>  
+    <link rel="stylesheet" href="style.css">  <style>  
+    .add-cart-btn, .cart-action, .checkout-btn {  
+        background: #246b35;  
+        color: white;  
+        border: 0;  
+        padding: 10px 14px;  
+        border-radius: 6px;  
+        cursor: pointer;  
+        margin-top: 10px;  
+    }  
+
+    .add-cart-btn:hover, .cart-action:hover,  
+    .checkout-btn:hover {  
+        background: #e6a23c;  
+        color: #17210f;  
+    }  
+
+    #shopping-cart {  
+        padding: 35px 6%;  
+        background: #eef6eb;  
+    }  
+
+    #shopping-cart .cart-panel {  
+        max-width: 950px;  
+        margin: 20px auto;  
+        padding: 22px;  
+        background: white;  
+        border-radius: 12px;  
+        box-shadow: 0 2px 12px #00000012;  
+    }  
+
+    .cart-row {  
+        display: flex;  
+        justify-content: space-between;  
+        align-items: center;  
+        gap: 12px;  
+        padding: 14px 0;  
+        border-bottom: 1px solid #e5e5e5;  
+        flex-wrap: wrap;  
+    }  
+
+    .cart-row p {  
+        margin: 5px 0;  
+    }  
+
+    .cart-quantity {  
+        display: flex;  
+        align-items: center;  
+        gap: 8px;  
+    }  
+
+    .cart-quantity button, .remove-btn {  
+        border: 0;  
+        border-radius: 5px;  
+        padding: 7px 11px;  
+        cursor: pointer;  
+    }  
+
+    .cart-quantity button {  
+        background: #e5efdf;  
+    }  
+
+    .remove-btn {  
+        background: #f8dddd;  
+        color: #8b1717;  
+    }  
+
+    #cartTotal {  
+        text-align: right;  
+        margin: 20px 0;  
+        color: #246b35;  
+    }  
+
+    .checkout-form {  
+        display: grid;  
+        gap: 12px;  
+        max-width: 600px;  
+        margin-top: 20px;  
+    }  
+
+    .checkout-form input,  
+    .checkout-form textarea {  
+        width: 100%;  
+        padding: 11px;  
+        border: 1px solid #ccc;  
+        border-radius: 6px;  
+        box-sizing: border-box;  
+        font: inherit;  
+    }  
+
+    .empty-cart {  
+        text-align: center;  
+        padding: 20px;  
+        color: #666;  
+    }  
+
+    @media(max-width: 600px) {  
+        .cart-row {  
+            align-items: flex-start;  
+        }  
+
+        #cartTotal {  
+            text-align: left;  
+        }  
+    }  
+</style>
+
+</head>  <body>  <!-- HEADER -->  <header>  
+    <h1>🌱 Local Farmer Market</h1>  
+    <p>Fresh Products Directly From Farmers</p>  
+</header>  <!-- NAVIGATION -->  <nav>  
+    <a href="#home">Home</a>  
+    <a href="#products">Products</a>  
+    <a href="#shopping-cart">🛒 Cart (<span id="cartCount">0</span>)</a>  
+    <a href="#about">About</a>  
+    <a href="#farmers">Farmers</a>  
+    <a href="#prices">Market Prices</a>  
+    <a href="#contact">Contact</a>  
+</nav>  <!-- HOME -->  <section class="hero" id="home">  
+    <div class="hero-content">  
+        <h2>Welcome to Local Farmer Market</h2>  
+        <p>Fresh Fruits, Vegetables, Grains and More!</p>  
+        <p>Support Local Farmers and Buy Fresh Products.</p>  
+        <a href="#products" class="hero-btn">Explore Products</a>  
+    </div>  
+</section>  <!-- PRODUCTS -->  <section id="products">  
+    <h2 class="section-title">Our Available Products</h2>  <p class="section-description">  
+    Find fresh products available in your local market.  
+</p>  
+
+<!-- SEARCH -->  
+<div class="search-box">  
+    <input type="text" id="searchInput"  
+    placeholder="Search for products..."  
+    onkeyup="searchProducts()">  
+</div>  
+
+<!-- CATEGORY FILTERS -->  
+<div class="categories">  
+    <button onclick="filterProducts('all')">All Products</button>  
+    <button onclick="filterProducts('vegetable')">Vegetables</button>  
+    <button onclick="filterProducts('fruit')">Fruits</button>  
+    <button onclick="filterProducts('grain')">Grains</button>  
+    <button onclick="filterProducts('pulse')">Pulses</button>  
+    <button onclick="filterProducts('spice')">Spices</button>  
+    <button onclick="filterProducts('dairy')">Dairy</button>  
+    <button onclick="filterProducts('other')">Other Products</button>  
+</div>  
+
+<div class="product-container" id="productList">  
+
+    <!-- VEGETABLES -->  
+
+    <div class="product" data-category="vegetable">  
+        <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=400" alt="Tomato">  
+        <h3>Tomato</h3>  
+        <p>Fresh farm tomatoes</p>  
+        <p class="price">₹30 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="vegetable">  
+        <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400" alt="Potato">  
+        <h3>Potato</h3>  
+        <p>Fresh potatoes</p>  
+        <p class="price">₹25 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="vegetable">  
+        <img src="https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=400" alt="Onion">  
+        <h3>Onion</h3>  
+        <p>Fresh red onions</p>  
+        <p class="price">₹35 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="vegetable">  
+        <img src="https://images.unsplash.com/photo-1445282768818-728615cc910a?w=400" alt="Carrot">  
+        <h3>Carrot</h3>  
+        <p>Fresh carrots</p>  
+        <p class="price">₹40 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="vegetable">  
+        <img src="https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?w=400" alt="Fresh Cabbage">  
+        <h3>Cabbage</h3>  
+        <p>Green cabbage</p>  
+        <p class="price">₹30 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="vegetable">  
+        <img src="https://images.unsplash.com/photo-1567375698348-5d9d5ae99de0?w=400" alt="Cauliflower">  
+        <h3>Cauliflower</h3>  
+        <p>Fresh cauliflower</p>  
+        <p class="price">₹35 / piece</p>  
+    </div>  
+
+    <div class="product" data-category="vegetable">  
+        <img src="https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400" alt="Capsicum">  
+        <h3>Capsicum</h3>  
+        <p>Green capsicum</p>  
+        <p class="price">₹50 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="vegetable">  
+        <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400" alt="Fresh Brinjal">  
+        <h3>Brinjal</h3>  
+        <p>Fresh brinjal</p>  
+        <p class="price">₹35 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="vegetable">  
+        <img src="https://images.unsplash.com/photo-1445282768818-728615cc910a?w=400" alt="Fresh Radish">  
+        <h3>Radish</h3>  
+        <p>Fresh radish</p>  
+        <p class="price">₹30 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="vegetable">  
+        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400" alt="Spinach">  
+        <h3>Spinach</h3>  
+        <p>Fresh leafy greens</p>  
+        <p class="price">₹20 / bunch</p>  
+    </div>  
+
+    <!-- FRUITS -->  
+
+    <div class="product" data-category="fruit">  
+        <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400" alt="Apple">  
+        <h3>Apple</h3>  
+        <p>Fresh apples</p>  
+        <p class="price">₹120 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="fruit">  
+        <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400" alt="Banana">  
+        <h3>Banana</h3>  
+        <p>Fresh bananas</p>  
+        <p class="price">₹50 / dozen</p>  
+    </div>  
+
+    <div class="product" data-category="fruit">  
+        <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=400" alt="Mango">  
+        <h3>Mango</h3>  
+        <p>Sweet mangoes</p>  
+        <p class="price">₹80 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="fruit">  
+        <img src="https://images.unsplash.com/photo-1547514701-42782101795e?w=400" alt="Orange">  
+        <h3>Orange</h3>  
+        <p>Juicy oranges</p>  
+        <p class="price">₹60 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="fruit">  
+        <img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=400" alt="Grapes">  
+        <h3>Grapes</h3>  
+        <p>Fresh grapes</p>  
+        <p class="price">₹90 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="fruit">  
+        <img src="https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?w=400" alt="Pomegranate">  
+        <h3>Pomegranate</h3>  
+        <p>Fresh pomegranates</p>  
+        <p class="price">₹100 / kg</p>  
+    </div>  
+
+    <!-- GRAINS -->  
+
+    <div class="product" data-category="grain">  
+        <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400" alt="Rice">  
+        <h3>Rice</h3>  
+        <p>Local rice</p>  
+        <p class="price">₹55 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="grain">  
+        <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400" alt="Wheat">  
+        <h3>Wheat</h3>  
+        <p>Quality wheat</p>  
+        <p class="price">₹35 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="grain">  
+        <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400" alt="Fresh Maize">  
+        <h3>Maize</h3>  
+        <p>Fresh maize</p>  
+        <p class="price">₹30 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="grain">  
+        <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400" alt="Finger Millet">  
+        <h3>Ragi</h3>  
+        <p>Healthy finger millet</p>  
+        <p class="price">₹45 / kg</p>  
+    </div>  
+
+    <!-- PULSES -->  
+
+    <div class="product" data-category="pulse">  
+        <img src="https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=400" alt="Toor Dal">  
+        <h3>Toor Dal</h3>  
+        <p>Quality pigeon peas</p>  
+        <p class="price">₹120 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="pulse">  
+        <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400" alt="Green Gram">  
+        <h3>Green Gram</h3>  
+        <p>Fresh moong dal</p>  
+        <p class="price">₹100 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="pulse">  
+        <img src="https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=400" alt="Chickpeas">  
+        <h3>Chickpeas</h3>  
+        <p>Fresh chana</p>  
+        <p class="price">₹90 / kg</p>  
+    </div>  
+
+    <!-- SPICES -->  
+
+    <div class="product" data-category="spice">  
+        <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400" alt="Turmeric">  
+        <h3>Turmeric</h3>  
+        <p>Natural turmeric</p>  
+        <p class="price">₹80 / kg</p>  
+    </div>  
+
+    <div class="product" data-category="spice">  
+        <img src="https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=400" alt="Chilli">  
+        <h3>Dry Chilli</h3>  
+        <p>Fresh farm chillies</p>  
+        <p class="price">₹100 / kg</p>  
+    </div>  
+
+    <!-- DAIRY -->  
+
+    <div class="product" data-category="dairy">  
+        <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400" alt="Milk">  
+        <h3>Milk</h3>  
+        <p>Fresh cow milk</p>  
+        <p class="price">₹40 / litre</p>  
+    </div>  
+
+    <div class="product" data-category="dairy">  
+        <img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=400" alt="Butter">  
+        <h3>Butter</h3>  
+        <p>Fresh dairy butter</p>  
+        <p class="price">₹60 / pack</p>  
+    </div>  
+
+    <!-- OTHER PRODUCTS -->  
+
+    <div class="product" data-category="other">  
+        <img src="https://images.unsplash.com/photo-1471943311424-646960669fbc?w=400" alt="Coconut">  
+        <h3>Coconut</h3>  
+        <p>Fresh coconut</p>  
+        <p class="price">₹30 / piece</p>  
+    </div>  
+
+    <div class="product" data-category="other">  
+        <img src="https://images.unsplash.com/photo-1493962853295-0fd70327578a?w=400" alt="Honey">  
+        <h3>Honey</h3>  
+        <p>Natural farm honey</p>  
+        <p class="price">₹200 / bottle</p>  
+    </div>  
+
+    <div class="product" data-category="other">  
+        <img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=400" alt="Groundnut">  
+        <h3>Groundnut</h3>  
+        <p>Fresh groundnuts</p>  
+        <p class="price">₹90 / kg</p>  
+    </div>  
+
+</div>  
+
+<p id="noResults">  
+    No products found. Try another search.  
+</p>
+
+</section>  <!-- ABOUT -->  <section id="about" class="about">  
+    <h2 class="section-title">About Our Market</h2>  
+    <p>  
+        Local Farmer Market Information System is a platform  
+        that connects local farmers directly with customers.  
+        It provides information about agricultural products,  
+        market prices and locally available items.  
+        Our aim is to support farmers, reduce middlemen  
+        and provide fresh products to customers.  
+    </p>  
+</section>  <!-- FARMERS -->  <section id="farmers">  
+    <h2 class="section-title">Our Farmers</h2>  <div class="info-container">  
+
+    <div class="info-card">  
+        <h3>👨‍🌾 Vegetable Farmers</h3>  
+        <p>Providing fresh vegetables from local farms.</p>  
+    </div>  
+
+    <div class="info-card">  
+        <h3>👩‍🌾 Fruit Farmers</h3>  
+        <p>Growing seasonal and fresh fruits.</p>  
+    </div>  
+
+    <div class="info-card">  
+        <h3>🌾 Grain Farmers</h3>  
+        <p>Supplying rice, wheat, ragi and other grains.</p>  
+    </div>  
+
+</div>
+
+</section>  <!-- MARKET PRICES -->  <section id="prices">  
+    <h2 class="section-title">Market Price Information</h2>  <div class="table-container">  
+    <table>  
+        <tr>  
+            <th>Product</th>  
+            <th>Category</th>  
+            <th>Price</th>  
+        </tr>  
+        <tr><td>Tomato</td><td>Vegetable</td><td>₹30/kg</td></tr>  
+        <tr><td>Potato</td><td>Vegetable</td><td>₹25/kg</td></tr>  
+        <tr><td>Onion</td><td>Vegetable</td><td>₹35/kg</td></tr>  
+        <tr><td>Apple</td><td>Fruit</td><td>₹120/kg</td></tr>  
+        <tr><td>Banana</td><td>Fruit</td><td>₹50/dozen</td></tr>  
+        <tr><td>Rice</td><td>Grain</td><td>₹55/kg</td></tr>  
+        <tr><td>Ragi</td><td>Grain</td><td>₹45/kg</td></tr>  
+        <tr><td>Toor Dal</td><td>Pulse</td><td>₹120/kg</td></tr>  
+        <tr><td>Milk</td><td>Dairy</td><td>₹40/litre</td></tr>  
+    </table>  
+</div>  
+
+<p class="note">  
+    Note: Prices shown are sample prices. Actual local market  
+    prices may vary according to location, season and availability.  
+</p>
+
+</section>  <!-- CONTACT -->  <section id="contact" class="contact">  
+    <h2 class="section-title">Contact Us</h2>  
+    <p>📍 Location: Karnataka, India</p>  
+    <p>📞 Phone: Add your contact number</p>  
+    <p>✉️ Email: Add your email address</p>  
+</section>  <!-- SHOPPING CART -->  <section id="shopping-cart">  
+    <h2 class="section-title">🛒 Your Shopping Cart</h2>  <div class="cart-panel">  
+
+    <div id="cartItems">  
+        <p class="empty-cart">  
+            Your cart is empty. Add some products to get started!  
+        </p>  
+    </div>  
+
+    <h3 id="cartTotal">Total: ₹0.00</h3>  
+
+    <button type="button" class="cart-action" id="clearCartBtn">  
+        Clear Cart  
+    </button>  
+
+    <h3>Customer and Delivery Details</h3>  
+
+    <form id="checkoutForm" class="checkout-form">  
+
+        <label>  
+            Full name  
+            <input type="text" id="customerName"  
+            required placeholder="Enter your name">  
+        </label>  
+
+        <label>  
+            Phone number  
+            <input type="tel" id="customerPhone"  
+            required pattern="[0-9]{10}"  
+            maxlength="10"  
+            placeholder="10-digit mobile number">  
+        </label>  
+
+        <label>  
+            Delivery address  
+            <textarea id="customerAddress"  
+            required rows="3"  
+            placeholder="Enter your full delivery address"></textarea>  
+        </label>  
+
+        <button type="submit" class="checkout-btn"  
+        id="placeOrderBtn">  
+            Place Order  
+        </button>  
+
+    </form>  
+
+    <p id="orderMessage" role="status" aria-live="polite"></p>  
+
+    <p>  
+        <small>  
+            Demo notice: this GitHub Pages version stores the  
+            cart in this browser. To receive and save real  
+            customer orders, connect a backend/database or  
+            an order service.  
+        </small>  
+    </p>  
+
+</div>
+
+</section>  <!-- FOOTER -->  <footer>  
+    <h3>🌱 Local Farmer Market</h3>  
+    <p>Supporting Farmers | Growing Together</p>  
+    <p>© 2026 Local Farmer Market Information System</p>  
+</footer>  <!-- JAVASCRIPT -->  <script>  
+  
+/* LOCAL FARMER MARKET: SEARCH, FILTER, CART AND CHECKOUT */  
+  
+const CART_STORAGE_KEY = "localFarmerMarketCart";  
+let cart = [];  
+  
+try {  
+    cart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY)) || [];  
+} catch (error) {  
+    cart = [];  
+}  
+  
+// SAVE CART  
+function saveCart() {  
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));  
+}  
+  
+// GET PRODUCT DETAILS  
+function getProductDetails(product, index) {  
+  
+    const nameElement = product.querySelector("h3");  
+    const priceElement = product.querySelector(".price");  
+  
+    const name = nameElement  
+        ? nameElement.textContent.trim()  
+        : "Product " + (index + 1);  
+  
+    const priceText = priceElement  
+        ? priceElement.textContent  
+        : "";  
+  
+    const match = priceText.replace(/,/g, "")  
+        .match(/[0-9]+(?:\.[0-9]+)?/);  
+  
+    const price = match ? Number(match[0]) : 0;  
+  
+    return {  
+        id: product.dataset.productId || String(index),  
+        name: name,  
+        price: price,  
+        priceLabel: priceText.trim()  
+    };  
+}  
+  
+// ADD CART BUTTONS  
+function setupProductButtons() {  
+  
+    const products = document.querySelectorAll(".product");  
+  
+    products.forEach(function(product, index) {  
+  
+        const details = getProductDetails(product, index);  
+  
+        product.dataset.productId = details.id;  
+  
+        if (product.querySelector(".add-cart-btn")) return;  
+  
+        const button = document.createElement("button");  
+  
+        button.type = "button";  
+        button.className = "add-cart-btn";  
+        button.textContent = "Add to Cart";  
+  
+        button.addEventListener("click", function() {  
+            addToCart(details);  
+        });  
+  
+        product.appendChild(button);  
+  
+    });  
+}  
+  
+// ADD PRODUCT TO CART  
+function addToCart(product) {  
+  
+    if (!product.price || product.price < 0) {  
+        alert("The price for this product is not available.");  
+        return;  
+    }  
+  
+    const existingItem = cart.find(function(item) {  
+        return item.id === product.id;  
+    });  
+  
+    if (existingItem) {  
+  
+        existingItem.quantity += 1;  
+  
+    } else {  
+  
+        cart.push({  
+            id: product.id,  
+            name: product.name,  
+            price: product.price,  
+            priceLabel: product.priceLabel,  
+            quantity: 1  
+        });  
+  
+    }  
+  
+    saveCart();  
+    displayCart();  
+}  
+  
+// CHANGE QUANTITY  
+function changeQuantity(productId, amount) {  
+  
+    const item = cart.find(function(cartItem) {  
+        return cartItem
